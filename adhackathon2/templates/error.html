@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .error-container {
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border-left: 5px solid #d32f2f;
+        }
+        .error-title {
+            color: #d32f2f;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .error-message {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            white-space: pre-wrap;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .error-links {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .error-link {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .error-link:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-title">⚠️ {{ error }}</div>
+        <div class="error-message">{{ message }}</div>
+        <div class="error-links">
+            <a href="/" class="error-link">← Go Back Home</a>
+            <a href="https://console.groq.com/docs/api" class="error-link" target="_blank">📖 Groq Docs</a>
+        </div>
+    </div>
+</body>
+</html>
